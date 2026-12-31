@@ -34,12 +34,12 @@ export default {
     const url = new URL(request.url);
     const parts = url.pathname.replace(/^\/+|\/+$/g, '').split('/');
     // Expect /<titleId>/<file> (e.g. /0005001010043100/tmd.6412)
-    if (parts.length !== 2 || !ALLOWED_TIDS.has(parts[0].toLowerCase()) || !/^[a-zA-Z0-9._-]+$/.test(parts[1])) {
+    if (parts.length !== 2 || !ALLOWED_TIDS.has(parts[0].toLowerCase()) || !/^(?:tmd(?:\.\d+)?|cetk|[a-f0-9]{8})$/i.test(parts[1])) {
       return new Response('Not Found', { status: 404, headers: CORS_HEADERS });
     }
 
     const upstream = `http://ccs.cdn.c.shop.nintendowifi.net/ccs/download/${parts[0]}/${parts[1]}`;
-    const resp = await fetch(upstream, { method: request.method });
+    const resp = await fetch(upstream, { method: request.method, redirect: 'error' });
     const headers = new Headers(resp.headers);
     for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
     headers.set('Cross-Origin-Resource-Policy', 'cross-origin');

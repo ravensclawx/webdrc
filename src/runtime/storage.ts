@@ -60,7 +60,7 @@ export function defaultNusBaseUrl(): string {
   const params = new URLSearchParams(window.location.search);
   const q = params.get('nus');
   if (q && /^https?:\/\//i.test(q)) return q.replace(/\/+$/, '');
-  return '';
+  return host === 'ravensclawx.github.io' ? 'https://webdrc-relay.ravensclawx.workers.dev' : '';
 }
 
 export function loadPrefs(): AppPrefs {
@@ -86,7 +86,7 @@ export function loadPrefs(): AppPrefs {
     return {
       ...defaults,
       ...parsed,
-      nusBaseUrl: parsed.nusBaseUrl !== undefined ? parsed.nusBaseUrl : defaults.nusBaseUrl,
+      nusBaseUrl: parsed.nusBaseUrl?.trim() || defaults.nusBaseUrl,
       keyMap: { ...DEFAULT_KEY_MAP, ...(parsed.keyMap || {}) },
     };
   } catch {

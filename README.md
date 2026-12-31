@@ -6,23 +6,16 @@ Use your browser as a Wii U GamePad. Play with the on-screen controls, a keyboar
 
 **Tested on real hardware.** WebDRC has been paired with a Wii U and used for gameplay with a USB Wi-Fi adapter.
 
-[Get started](#get-started) · [Compatible adapters](#compatible-adapters) · [Build locally](#build-locally) · [Contribute](CONTRIBUTING.md)
+[Open WebDRC](https://ravensclawx.github.io/webdrc/) · [Get started](#get-started) · [Compatible adapters](#compatible-adapters) · [Build locally](#build-locally) · [Contribute](CONTRIBUTING.md)
 
 ## Get started
 
-Open WebDRC in Chrome or Edge on your computer. You can try the GamePad on its own. To play on your console, you’ll also need a [compatible USB Wi-Fi adapter](#compatible-adapters).
+[Open WebDRC](https://ravensclawx.github.io/webdrc/) in Chrome or Edge on your computer. You can try the GamePad on its own. To play on your console, you’ll also need a [compatible USB Wi-Fi adapter](#compatible-adapters).
 
 1. **Make it yours.** Choose Light, Dark or System to match your computer. On-screen controls are on by default.
 2. **Choose what to connect.** Plug in your adapter, select **Allow** and choose it from the list. You can skip this step and connect later in Settings. Only allow access to the camera, microphone, NFC or infrared if you plan to use them.
-3. **Install the GamePad firmware.** Select **Import files** and choose both `flash.bin` and `uic_eeprom.bin` together.
+3. **Install the GamePad firmware.** Choose your region, enter your Wii U common key and select **Download & install**. If you already have `flash.bin` and `uic_eeprom.bin`, select **Import files** and choose both files together.
 4. **Turn it on.** Select **Done**, then press **Power**. The screen stays off until you press it.
-
-<details>
-<summary>Don’t have the two files?</summary>
-
-Choose your region, enter your Wii U common key and select **Download &amp; install**. If you’re using GitHub Pages, you’ll need to set up a [firmware server](#hosting) first.
-
-</details>
 
 ## Pair with your console
 
@@ -102,7 +95,7 @@ To test startup, power, pairing screens and storage, set `WEBDRC_GAMEPAD_DIR` to
 
 The [Pages workflow](.github/workflows/pages.yml) builds the site from `main`. Select **GitHub Actions** in the repository’s Pages settings. The site uses a service worker for cross-origin isolation and may reload once on first visit.
 
-For other hosts, serve `dist/` over HTTPS. The local server provides a firmware relay at `/nus`. On static hosting, import files or deploy the optional [relay worker](worker/nus-relay.js) separately and enter its HTTPS URL under **Firmware server**. Never include a common key in the files you publish.
+For other hosts, serve `dist/` over HTTPS. The local server provides a firmware relay at `/nus`. The official WebDRC site connects to a [Cloudflare Worker](worker/nus-relay.js) automatically. If you host your own copy, you can import files or deploy a relay with `npx wrangler deploy --config worker/wrangler.toml` and enter its HTTPS address under **Firmware server**. Never include a common key in the files you publish.
 
 ## Credits and license
 

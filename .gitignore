@@ -34,3 +34,4 @@ seeprom.bin
 fixtures/
 playwright-report/
 test-results/
+.wrangler/
