@@ -60,7 +60,7 @@ export function defaultNusBaseUrl(): string {
   const params = new URLSearchParams(window.location.search);
   const q = params.get('nus');
   if (q && /^https?:\/\//i.test(q)) return q.replace(/\/+$/, '');
-  return host === 'ravensclawx.github.io' ? 'https://webdrc-relay.ravensclawx.workers.dev' : '';
+  return host === 'ravensclawx.github.io' ? 'https://webdrc-relay.pages.dev' : '';
 }
 
 export function loadPrefs(): AppPrefs {
@@ -83,6 +83,10 @@ export function loadPrefs(): AppPrefs {
     const raw = localStorage.getItem(PREFS_KEY) ?? localStorage.getItem('vwug.prefs.v1');
     if (!raw) return defaults;
     const parsed = JSON.parse(raw) as Partial<AppPrefs>;
+    // Migrate the original relay address while preserving custom servers.
+    if (parsed.nusBaseUrl === 'https://webdrc-relay.ravensclawx.workers.dev') {
+      delete parsed.nusBaseUrl;
+    }
     return {
       ...defaults,
       ...parsed,
