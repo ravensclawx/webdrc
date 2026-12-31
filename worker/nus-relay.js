@@ -39,7 +39,15 @@ export default {
     }
 
     const upstream = `http://ccs.cdn.c.shop.nintendowifi.net/ccs/download/${parts[0]}/${parts[1]}`;
-    const resp = await fetch(upstream, { method: request.method, redirect: 'error' });
+    let resp;
+    try {
+      resp = await fetch(upstream, { method: request.method, redirect: 'manual' });
+    } catch {
+      return new Response('Firmware server unavailable', { status: 502, headers: CORS_HEADERS });
+    }
+    if (resp.status >= 300 && resp.status < 400) {
+      return new Response('Unexpected redirect', { status: 502, headers: CORS_HEADERS });
+    }
     const headers = new Headers(resp.headers);
     for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
     headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
