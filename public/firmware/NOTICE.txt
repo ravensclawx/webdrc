@@ -1,0 +1,10 @@
+Realtek RTL8822B Wi-Fi adapter firmware
+
+rtw8822b_fw.bin is an unmodified copy of rtw88/rtw8822b_fw.bin from linux-firmware.
+SHA-256  a72da690597bfa99d8eb6fc2ab090d18d8ad92ac2befd35db1c9e3662d8d8418
+
+Source https://gitlab.com/kernel-firmware/linux-firmware/-/tree/main/rtw88
+Manifest https://gitlab.com/kernel-firmware/linux-firmware/-/blob/main/WHENCE
+Terms https://gitlab.com/kernel-firmware/linux-firmware/-/blob/main/LICENSES/LICENCE.rtlwifi-firmware.txt
+
+See LICENCE.rtlwifi-firmware.txt in this directory for the full notice and terms.

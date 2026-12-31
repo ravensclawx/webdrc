@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#131418" />
+  <!-- Resolve appearance before the stylesheet or any control transitions load. -->
+  <script>
+    (() => {
+      let mode;
+      try {
+        const raw = localStorage.getItem('webdrc.prefs.v1') ?? localStorage.getItem('vwug.prefs.v1');
+        mode = JSON.parse(raw)?.appearance;
+      } catch { /* Use the system theme when storage is unavailable. */ }
+      const dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#131418' : '#e9edf4';
+    })();
+  </script>
+  <title>WebDRC</title>
+  <meta name="author" content="ravensclawx" />
+  <meta name="description" content="WebDRC — A virtual GamePad for the web." />
+  <link rel="icon" href="./webdrc.svg" type="image/svg+xml" />
+  <!-- Enables Cross-Origin Isolation (SharedArrayBuffer) on static hosts like GitHub Pages -->
+  <script src="./coi-serviceworker.js"></script>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WebDRC">
+  <defs>
+    <linearGradient id="tile" x2=".75" y2="1">
+      <stop stop-color="#178cff"/><stop offset=".6" stop-color="#0646db"/><stop offset="1" stop-color="#061a69"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="0" y2="1">
+      <stop stop-color="#052688"/><stop offset="1" stop-color="#0a8cfc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect x="6" y="15" width="52" height="34" rx="10" fill="#fff"/>
+  <rect x="19" y="20" width="26" height="22" rx="3" fill="url(#screen)"/>
+  <path d="M20 32C28 21 35 42 44 29" fill="none" stroke="#83f6ff" stroke-width="2.5"/>
+  <g fill="#113284">
+    <circle cx="12.5" cy="25" r="3"/><circle cx="51.5" cy="25" r="3"/>
+    <path d="M11 32h3v3h3v3h-3v3h-3v-3H8v-3h3z"/>
+    <circle cx="51.5" cy="33" r="1.6"/><circle cx="51.5" cy="40" r="1.6"/>
+    <circle cx="48" cy="36.5" r="1.6"/><circle cx="55" cy="36.5" r="1.6"/>
+  </g>
+  <circle cx="32" cy="45.5" r="2" fill="#0a8cfc"/>
+</svg>

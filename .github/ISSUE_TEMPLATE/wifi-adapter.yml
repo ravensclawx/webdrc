@@ -1,0 +1,27 @@
+name: Suggest a Wi-Fi adapter
+description: Share a missing model or report a hardware revision that works.
+title: "Wi-Fi adapter — "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. Please leave out serial numbers, network names, keys and firmware.
+        Maintainers review each model before adding it. A different chipset may need a new driver.
+  - type: input
+    id: model
+    attributes:
+      label: Brand, model and hardware revision
+      placeholder: TP-Link Archer T4U v3
+    validations:
+      required: true
+  - type: input
+    id: usb
+    attributes:
+      label: USB vendor and product IDs, if known
+      description: Look in System Information on Mac, Hardware IDs in Device Manager on Windows, or lsusb on Linux.
+      placeholder: "2357:0115"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What have you tried?
+      description: Include your browser and OS, any test results, or a link identifying the chipset.

@@ -1,0 +1,36 @@
+# Tooling & build outputs
+.tools/
+node_modules/
+dist/
+public/wasm/
+.profiles/
+*.log
+.DS_Store
+
+# Never commit proprietary console data, firmware, or keys
+flash.bin
+flash.bin.overlay
+uic_eeprom.bin
+gamepad_wifi_memory.bin
+keys.txt
+otp.bin
+seeprom.bin
+*.wud
+*.wux
+*.rpx
+
+# Local configuration and private test fixtures
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.overlay
+*.ini
+*.bin
+!public/firmware/rtw8822b_fw.bin
+*.zip
+*.tar.gz
+fixtures/
+playwright-report/
+test-results/

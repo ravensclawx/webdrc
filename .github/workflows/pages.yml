@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '7.0.5'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build WASM & Web bundle
+        run: |
+          npm run typecheck
+          npm run build:wasm
+          node scripts/build-web.mjs --minify
+
+      - name: Package corresponding source
+        run: |
+          git archive --format=tar.gz --prefix=webdrc/ -o dist/webdrc-source.tar.gz HEAD
+          git -C .tools/x264-drh-wasm archive --format=tar.gz --prefix=x264/ HEAD > dist/x264-source.tar.gz
+          echo 'Download [WebDRC source](./webdrc-source.tar.gz) and [x264 source](./x264-source.tar.gz) for this build. The WebDRC archive includes the x264 patch.' >> dist/THIRD_PARTY.md
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
